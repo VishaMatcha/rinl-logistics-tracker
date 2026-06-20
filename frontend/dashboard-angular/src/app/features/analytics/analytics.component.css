@@ -1,0 +1,25 @@
+.analytics-page {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.muted {
+  color: var(--color-text-dim);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.dash-frame {
+  flex: 1;
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: white;
+}

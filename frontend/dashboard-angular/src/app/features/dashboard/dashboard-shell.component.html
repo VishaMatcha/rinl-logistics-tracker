@@ -1,0 +1,21 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">RINL Tracker</div>
+    <nav>
+      <a routerLink="/dashboard/live-map" routerLinkActive="active">Live Map</a>
+      <a routerLink="/dashboard/shipments" routerLinkActive="active">Shipments</a>
+      <a routerLink="/dashboard/analytics" routerLinkActive="active">Analytics</a>
+    </nav>
+    <div class="user-box">
+      @if (authService.currentUser(); as user) {
+        <div class="user-name">{{ user.full_name }}</div>
+        <div class="user-role">{{ user.role }}</div>
+      }
+      <button class="logout-btn" (click)="logout()">Log out</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
