@@ -23,7 +23,8 @@ target/
 !.mvn/wrapper/maven-wrapper.jar
 
 # --- Data (too large / generated, not committed) ---
-data/raw/
+data/raw/*
+!data/raw/.gitkeep
 *.csv
 
 # --- Mac ---
