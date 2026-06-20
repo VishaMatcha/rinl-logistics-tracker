@@ -1,0 +1,51 @@
+<div class="shipments-page">
+  <h2>Shipments</h2>
+
+  @if (loading()) {
+    <p class="muted">Loading shipments…</p>
+  } @else if (shipments().length === 0) {
+    <p class="muted">No shipments yet. Run the seed script to load sample data.</p>
+  } @else {
+    <table class="shipments-table">
+      <thead>
+        <tr>
+          <th>Vehicle</th>
+          <th>Route</th>
+          <th>Status</th>
+          <th>ETA Variation</th>
+          <th>Traffic</th>
+          <th>Updated</th>
+          @if (authService.isManager()) {
+            <th>Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (shipment of shipments(); track shipment.id) {
+          <tr>
+            <td>{{ shipment.vehicle_id }}</td>
+            <td>{{ shipment.origin }} → {{ shipment.destination }}</td>
+            <td><span class="status-pill" [class]="shipment.status">{{ shipment.status }}</span></td>
+            <td>{{ shipment.eta_variation_hours }}h</td>
+            <td>{{ shipment.traffic_congestion_level }}/10</td>
+            <td>{{ shipment.updated_at | date:'short' }}</td>
+            @if (authService.isManager()) {
+              <td class="actions">
+                <button
+                  (click)="markDelayed(shipment)"
+                  [disabled]="updatingId() === shipment.id || shipment.status === 'delayed'">
+                  Mark delayed
+                </button>
+                <button
+                  (click)="markDelivered(shipment)"
+                  [disabled]="updatingId() === shipment.id || shipment.status === 'delivered'">
+                  Mark delivered
+                </button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

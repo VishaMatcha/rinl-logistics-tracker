@@ -1,0 +1,77 @@
+.shipments-page {
+  padding: 24px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.muted {
+  color: var(--color-text-dim);
+}
+
+.shipments-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.shipments-table th {
+  text-align: left;
+  color: var(--color-text-dim);
+  font-weight: 500;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.shipments-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.status-pill {
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status-pill.in_transit {
+  background: rgba(59, 158, 255, 0.15);
+  color: var(--color-primary);
+}
+
+.status-pill.delayed {
+  background: rgba(245, 166, 35, 0.15);
+  color: var(--color-warning);
+}
+
+.status-pill.delivered {
+  background: rgba(46, 204, 113, 0.15);
+  color: var(--color-success);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.actions button:not(:disabled):hover {
+  border-color: var(--color-primary);
+}
