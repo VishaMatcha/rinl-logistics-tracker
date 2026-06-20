@@ -1,0 +1,30 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1>RINL Logistics</h1>
+    <p class="subtitle">Real-time tracking dashboard</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="you@rinl.com" autocomplete="email" />
+      @if (form.get('email')?.touched && form.get('email')?.invalid) {
+        <span class="field-error">Enter a valid email</span>
+      }
+
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="••••••••" autocomplete="current-password" />
+      @if (form.get('password')?.touched && form.get('password')?.invalid) {
+        <span class="field-error">Password must be at least 8 characters</span>
+      }
+
+      @if (errorMessage()) {
+        <div class="form-error">{{ errorMessage() }}</div>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="hint">No account? Register via the API at <code>/api/auth/register</code> for now.</p>
+  </div>
+</div>
