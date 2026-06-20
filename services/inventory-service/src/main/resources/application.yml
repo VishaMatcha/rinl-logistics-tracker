@@ -1,0 +1,31 @@
+server:
+  port: 8003
+
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rinl_db
+    username: rinl_user
+    password: rinl_pass
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  jpa:
+    hibernate:
+      ddl-auto: update   # auto-creates/updates tables in dev; use migrations in prod
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        # Indexing strategy note: indexes for hot columns (warehouse_id, sku)
+        # are declared directly on the entity with @Table(indexes = ...)
+        # in InventoryItem.java — see Task 3 "optimize with indexing/caching".
+
+jwt:
+  secret: ${JWT_SECRET_KEY:change-this-in-env-file}
+
+cors:
+  allowed-origins: http://localhost:4200,http://localhost:3000
