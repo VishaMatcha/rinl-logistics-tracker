@@ -1,0 +1,58 @@
+<div class="live-map-page">
+  <div class="header-row">
+    <h2>Live Vehicle Tracking</h2>
+    <span class="status-badge" [class.live]="connectionStatus() === 'live'" [class.disconnected]="connectionStatus() === 'disconnected'">
+      ● {{ connectionStatus() === 'live' ? 'Live' : connectionStatus() === 'connecting' ? 'Connecting…' : 'Disconnected' }}
+    </span>
+  </div>
+
+  <div class="map-wrapper">
+    <svg viewBox="0 0 100 100" class="map-svg" preserveAspectRatio="none">
+      <!-- simple grid backdrop standing in for a real map tile layer -->
+      <defs>
+        <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#2a3441" stroke-width="0.3" />
+        </pattern>
+      </defs>
+      <rect width="100" height="100" fill="url(#grid)" />
+
+      @for (vehicle of vehiclesWithPosition(); track vehicle.shipmentId) {
+        <g [attr.transform]="'translate(' + vehicle.x + ',' + vehicle.y + ')'">
+          <circle r="1.6" [attr.fill]="statusColor(vehicle.status)" stroke="white" stroke-width="0.3">
+            <animate attributeName="r" values="1.6;2.2;1.6" dur="2s" repeatCount="indefinite" />
+          </circle>
+          <text y="-2.5" font-size="2.2" fill="#e8edf2" text-anchor="middle">{{ vehicle.vehicleId }}</text>
+        </g>
+      }
+    </svg>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background: var(--color-primary)"></i> In transit</span>
+    <span><i class="dot" style="background: var(--color-warning)"></i> Delayed</span>
+    <span><i class="dot" style="background: var(--color-success)"></i> Delivered</span>
+  </div>
+
+  <table class="vehicle-table">
+    <thead>
+      <tr>
+        <th>Vehicle</th>
+        <th>Status</th>
+        <th>Latitude</th>
+        <th>Longitude</th>
+        <th>Last update</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (vehicle of vehicleList(); track vehicle.shipmentId) {
+        <tr>
+          <td>{{ vehicle.vehicleId }}</td>
+          <td><span class="status-pill" [style.color]="statusColor(vehicle.status)">{{ vehicle.status }}</span></td>
+          <td>{{ vehicle.latitude.toFixed(4) }}</td>
+          <td>{{ vehicle.longitude.toFixed(4) }}</td>
+          <td>{{ vehicle.lastUpdated | date:'mediumTime' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
